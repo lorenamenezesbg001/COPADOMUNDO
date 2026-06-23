@@ -1,0 +1,32 @@
+<%- include('../cabecalho.ejs')%>
+    <header>
+        <h3>Editar Jogador</h3>
+    </header>
+    <div class="content">
+        <form id="form-instrumento" method="post" autocomplete="off">
+            <div class="grid">
+                <div>
+                    <label for="nome">Nome do Jogador</label>
+                    <input id="nome" value="<%=jogador.nome%>" name="nome" type="text" placeholder="Ex: Alisson"
+                        required>
+                    <label for="numero">Número do Jogador</label>
+                    <input id="numero" value="<%=jogador.numero%>" name="numero" type="number" placeholder="Ex: 1"
+                        required>
+                    <label for="selecao">Seleção do Jogador</label>
+                    <input id="selecao" value="<%=jogador.selecao%>" name="selecao" type="text" placeholder="Ex: Brasil"
+                        required>
+                    <label for="gols">Número de gols</label>
+                    <input id="gols" value="<%=jogador.gols%>" name="gols" type="number" placeholder="Ex: 0" required>
+                    <label for="assistencias">Assistências</label>
+                    <input id="assistencias" value="<%=jogador.assistencias%>" name="assistencias" type="number"
+                        placeholder="Ex: 0" required>
+                </div>
+                <div class="field-help">Os campos com * são obrigatórios.</div>
+                <footer>
+                    <a type="button" class="btn ghost" id="btn-cancelar" href="/jogador/lst">Cancelar</a>
+                    <button type="submit" class="btn primary">Editar Jogador</button>
+                </footer>
+        </form>
+    </div>
+
+    <%- include('../rodape.ejs')%>

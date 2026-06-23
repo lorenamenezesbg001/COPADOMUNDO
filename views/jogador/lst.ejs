@@ -1,0 +1,53 @@
+<%- include('../cabecalho.ejs')%>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Lista de Jogadores</h2>
+            <a href="/jogador/add" class="btn btn-success">+ Novo Jogador</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Número</th>
+                        <th>Seleção</th>
+                        <th>Gols</th>
+                        <th>Assistências</th>
+                        <th>Ações</th>
+                        <th>Mais Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%jogadores.forEach(jogador=>{%>
+                        <tr>
+                            <td>
+                                <%=jogador.nome%>
+                            </td>
+                            <td>
+                                <%=jogador.numero%>
+                            </td>
+                            <td>
+                                <%=jogador.selecao%>
+                            </td>
+                            <td>
+                                <%=jogador.gols%>
+                            </td>
+                            <td>
+                                <%=jogador.assistencias%>
+                            </td>
+                            <td><a href="/jogador/del/<%=jogador.id%>" class="link">EXCLUIR</a></td>
+                            <td><a href="/jogador/edt/<%=jogador.id%>" class="link">EDITAR</a></td>
+                        </tr>
+                        <%})%>
+                </tbody>
+                <form method="post">
+                    <input type="text" name="pesquisar" placeholder="Nome do jogador">
+                    <input type="submit" value="Buscar">
+                </form>
+            </table>
+        </div>
+    </main>
+
+    <%- include('../rodape.ejs')%>

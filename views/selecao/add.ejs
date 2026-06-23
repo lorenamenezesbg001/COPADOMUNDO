@@ -1,0 +1,28 @@
+<%- include('../cabecalho.ejs')%>
+    <main class="container">
+        <a href="/selecao" class="back-link">← Voltar para lista</a>
+
+        <div class="form-container">
+            <h2>Cadastrar Nova Seleção</h2>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="nome">País</label>
+                    <input type="text" id="pais" name="pais">
+                    <label for="cores">Cores</label>
+                    <input type="text" id="cores" name="cores">
+                    <label for="continente">Continente</label>
+                    <input type="text" id="continente" name="continente">
+                    <label for="titulos_Mundiais">Títulos Mundiais</label>
+                    <input type="number" id="titulos_Mundiais" name="titulos_Mundiais">
+                </div>
+
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">Cadastrar</button>
+                    <a href="selecao/lst" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <%- include('../rodape.ejs')%>
