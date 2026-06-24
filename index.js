@@ -72,8 +72,10 @@ res.render("jogador/edtok")
 
 app.post('/jogador', async (req, res) => {
   const { pesquisar } = req.body;
+  const regexDinamico = new RegExp(pesquisar, 'i');
+
   const jogadores = await Jogador.find({
-    nome: new RegExp(pesquisar, 'i')
+    $or:[{nome:{$regex:pesquisar,$options:'i'}},{$expr: {$regexMatch: {input: { $toString: "$numero" },regex: regexDinamico}}},{selecao:{$regex:pesquisar,$options:'i'}}, {$expr: {$regexMatch: {input: { $toString: "$gols" },regex: regexDinamico}}}, {$expr: {$regexMatch: {input: { $toString: "$assistencias" },regex: regexDinamico}}}]
   });
   res.render("jogador/lst", { jogadores });
 });
@@ -129,7 +131,7 @@ res.render("selecao/edtok")
 app.post('/selecao', async (req, res) => {
   const { pesquisar } = req.body;
   const selecoes = await Selecao.find({
-    nome: new RegExp(pesquisar, 'i')
+    $or:[{pais:{$regex:pesquisar,$options:'i'}},{cores:{$regex:pesquisar,$options:'i'}},{continente:{$regex:pesquisar,$options:'i'}}]
   });
   res.render("selecao/lst", { selecoes });
 });

@@ -12,12 +12,16 @@
                     <label for="cores">Cores</label>
                     <input type="text" id="cores" name="cores">
                     <label for="continente">Continente</label>
-                    <input type="text" id="continente" name="continente">
-                    <label for="titulos_Mundiais">Títulos Mundiais</label>
-                    <input type="number" id="titulos_Mundiais" name="titulos_Mundiais">
+                    <select id="continente" name="continente">
+                        <option value="">Selecione um continente</option>
+                        <option value="América do Sul">América do Sul</option>
+                        <option value="América do Norte">América do Norte</option>
+                        <option value="Europa">Europa</option>
+                        <option value="Ásia">Ásia</option>
+                        <option value="Oceania">Oceania</option>
+                        <label for="titulos_Mundiais">Títulos Mundiais</label>
+                        <input type="number" id="titulos_Mundiais" name="titulos_Mundiais">
                 </div>
-
-
                 <div class="form-buttons">
                     <button type="submit" class="btn btn-success">Cadastrar</button>
                     <a href="selecao/lst" class="btn btn-secondary">Cancelar</a>
